@@ -17,4 +17,5 @@
 	"font_options": ["dlig", "clig", "liga", "calt"],
 	"vintage_ctrl_keys": true,
 	"index_files": false,
+	"auto_complete": false,
 }

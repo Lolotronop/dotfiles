@@ -1,5 +1,16 @@
 [
-	
+	// Override the default Close shortcut; only delete in Vintage insert mode.
+	{ "keys": ["ctrl+w"], "command": "noop" },
+	{
+		"keys": ["ctrl+w"],
+		"command": "delete_word",
+		"args": { "forward": false },
+		"context":
+		[
+			{ "key": "setting.command_mode", "operand": false },
+			{ "key": "setting.is_widget", "operand": false }
+		]
+	},
 	{
 		"keys": ["j", "k"],
 		"command": "exit_insert_mode",

@@ -9,4 +9,3 @@ Filter 7: ON PK Fc 2727.4 Hz Gain -3.0 dB Q 3.01
 Filter 8: ON PK Fc 3547.6 Hz Gain 2.1 dB Q 6.00
 Filter: ON PK Fc 4302.6 Hz Gain -3.9 dB Q 6
 Filter: ON HSC Fc 10000 Hz Gain -10.5 dB Q 0.7
-# Filter: ON HSC Fc 10000 Hz Gain -7.3 dB Q 0.7

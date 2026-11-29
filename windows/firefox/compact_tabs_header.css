@@ -1,0 +1,22 @@
+/* Keep the compact styling on the horizontal tab row, not on the
+   navigation/bookmarks toolbars (their heights drive the autohide offsets).
+   Tab margin approach adapted from MrOtherGuy's compact_proton.css (MPL-2.0):
+   https://github.com/MrOtherGuy/firefox-csshacks/blob/master/chrome/compact_proton.css */
+
+@media not -moz-pref("sidebar.verticalTabs") {
+  :root {
+    --tab-min-height: 28px !important;
+    --tab-margin-block: 2px !important;
+    --tab-block-margin: 2px !important;
+  }
+
+  #TabsToolbar {
+    --toolbarbutton-padding-inner: 2px !important;
+    --toolbarbutton-inner-padding: 2px !important;
+  }
+
+  /* Keep the Windows controls' width and icons; trim only vertical padding. */
+  #TabsToolbar .titlebar-button {
+    padding-block: 2px !important;
+  }
+}

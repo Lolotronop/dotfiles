@@ -2,6 +2,11 @@
   flake.nixosModules.desktop = { pkgs, ... }: {
     services.displayManager.ly.enable = true;
 
+    xdg.mime = {
+      enable = true;
+      defaultApplications."application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
+    };
+
     programs.firefox = {
       enable = true;
       preferences = {
@@ -20,6 +25,7 @@
       cosmic-files
       onlyoffice-desktopeditors
       libreoffice
+      zathura # pdf
 
       (mpv.override {
         scripts = with mpvScripts; [

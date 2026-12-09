@@ -39,6 +39,10 @@
       glfw2
       raylib
 
+      # for report writing
+      typst
+      tinymist
+
       ffmpeg
       imagemagick
       yt-dlp

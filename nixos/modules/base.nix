@@ -42,6 +42,7 @@
       # for report writing
       typst
       tinymist
+      websocat
 
       ffmpeg
       imagemagick

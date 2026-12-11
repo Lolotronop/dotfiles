@@ -2,6 +2,17 @@
   flake.nixosModules.desktop = { pkgs, ... }: {
     services.displayManager.ly.enable = true;
 
+    services.udisks2.enable = true;
+    systemd.user.services.udiskie = {
+      description = "Automatically mount removable drives";
+      # Start at login even when the compositor does not start graphical-session.target.
+      wantedBy = [ "default.target" ];
+      serviceConfig = {
+        ExecStart = "${pkgs.udiskie}/bin/udiskie --automount --no-tray --no-notify";
+        Restart = "on-failure";
+      };
+    };
+
     xdg.mime = {
       enable = true;
       defaultApplications."application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
@@ -21,7 +32,13 @@
       telegram-desktop
      # discord
       easyeffects
-      obsidian
+      # Use the icon from the release tarball instead of fetching it separately.
+      (obsidian.override {
+        fetchurl = args:
+          if (args.url or "") == "https://obsidian.md/images/obsidian-logo-gradient.svg"
+          then "resources/icon.png"
+          else pkgs.fetchurl args;
+      })
       cosmic-files
       onlyoffice-desktopeditors
       libreoffice
